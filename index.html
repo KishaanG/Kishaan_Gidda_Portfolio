@@ -145,7 +145,7 @@
            project's most important screen.
 
            Without script, on phones, and under reduced motion the
-           same markup is a plain stack of three grounds. -->
+           same markup is a plain stack of four grounds. -->
       <section class="work" id="work" aria-labelledby="work-title">
         <h2 class="sr-only" id="work-title">Selected work</h2>
 
@@ -154,8 +154,9 @@
             <p class="label">Selected work</p>
             <ol>
               <li><a href="#work-polelab" data-go="0"><span class="stage-tick" aria-hidden="true"></span><span class="stage-num">01</span><span class="sr-only">Pole Lab</span></a></li>
-              <li><a href="#work-carerouter" data-go="1"><span class="stage-tick" aria-hidden="true"></span><span class="stage-num">02</span><span class="sr-only">CareRouter</span></a></li>
-              <li><a href="#work-cybersci" data-go="2"><span class="stage-tick" aria-hidden="true"></span><span class="stage-num">03</span><span class="sr-only">CyberSci Ottawa Regional</span></a></li>
+              <li><a href="#work-audact" data-go="1"><span class="stage-tick" aria-hidden="true"></span><span class="stage-num">02</span><span class="sr-only">Audact</span></a></li>
+              <li><a href="#work-carerouter" data-go="2"><span class="stage-tick" aria-hidden="true"></span><span class="stage-num">03</span><span class="sr-only">CareRouter</span></a></li>
+              <li><a href="#work-cybersci" data-go="3"><span class="stage-tick" aria-hidden="true"></span><span class="stage-num">04</span><span class="sr-only">CyberSci Ottawa Regional</span></a></li>
             </ol>
           </nav>
 
@@ -193,6 +194,54 @@
                 next race, the Abu Dhabi Grand Prix, with a door to plan it,
                 and below, a globe of the season with the circuit marked on
                 it.
+              </figcaption>
+            </figure>
+          </article>
+
+          <!-- Audact has no screen: its card is its results chart, on
+               the chart's own paper. Pinned, the chart shows whole in
+               what the screen leaves under the copy rather than running
+               off the bottom like a screenshot; on a phone it is the
+               portrait version of the same chart. -->
+          <article class="stage-slide" id="work-audact" data-ground="audact">
+            <header class="stage-head">
+              <h3 class="stage-title"><span class="roll">Audact</span></h3>
+              <p class="stage-meta"><span class="roll">Speech-to-tool-call model &middot; 52.6M parameters &middot; PyTorch &middot; ONNX &middot; 2026</span></p>
+            </header>
+            <div class="stage-caption">
+              <p class="stage-text">
+                Speak a command and it returns the tool call, with no
+                transcript in between, even for tools it has never seen.
+                Next to NeuDecide, a model its size, it gets more whole
+                commands right on real voices, and it never acts on pure
+                noise or silence.
+              </p>
+              <p class="stage-links">
+                <a class="br" href="https://huggingface.co/KishaanG/audact" target="_blank" rel="noreferrer">[ Hugging Face &#8599; ]</a>
+              </p>
+            </div>
+            <figure class="stage-frame">
+              <a class="stage-card stage-card--chart" href="https://huggingface.co/KishaanG/audact" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true">
+                <picture>
+                  <source media="(max-width: 620px)" srcset="images/audact-results-portrait.webp" width="1080" height="1350" />
+                  <img
+                    src="images/audact-results.webp"
+                    width="2640"
+                    height="880"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </a>
+              <figcaption class="sr-only">
+                A bar chart of Audact against NeuDecide. Whole command
+                right, the tool and every argument: on real voices from
+                SLURP, Audact 26.4% and NeuDecide 18.7%; on new tools in
+                synthetic voices, 37.0% and 29.6%. Acting when it
+                shouldn't: on real voices with nothing to call, Audact
+                41.5% and NeuDecide 98.3%; on pure noise or silence, 0%
+                and 99.4%.
               </figcaption>
             </figure>
           </article>
@@ -278,7 +327,7 @@
             <p class="label rise">02 · Experience</p>
             <h2 class="sec-title rise" id="xp-title" style="--d: 0.06s">Experience</h2>
           </div>
-          <!-- The work viewer counts projects (01 / 03); a career
+          <!-- The work viewer counts projects (01 / 04); a career
                counts years. Same face, same size, same tracking —
                the two sections rhyme without repeating. Decorative:
                every date it reports is written in the ledger below. -->

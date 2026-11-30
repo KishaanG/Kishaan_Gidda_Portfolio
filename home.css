@@ -144,7 +144,8 @@ main { position: relative; z-index: 1; }
    written. */
 /* Each ground takes its project's own world, so the page goes the
    colour of the screenshot it is showing (user, 2026-11-18):
-   PoleLab's carbon with its Warm Red, CareRouter's grey-blue with
+   PoleLab's carbon with its Warm Red, Audact's paper with its chart's
+   muted blue (deepened to clear 3:1), CareRouter's grey-blue with
    Queen's gold, CyberSci's white with its red. The accent is not a
    fill anywhere: it is the rail's tick and the sharp lines in the
    ground's folds (bridge.js), nothing else. The hero's light falls
@@ -160,6 +161,16 @@ main { position: relative; z-index: 1; }
   --st-accent: #ff1e00;
   --focus: 0% 30%;
   --zoom: 1.4;
+}
+/* a shade under the chart's own paper (#f4f3ee), so the card still
+   reads as a card on it */
+.work:not(.is-pinned) .stage-slide[data-ground="audact"] {
+  --st-ground: #e7e5dd;
+  --st-title: #1d1c1a;
+  --st-text: #2f2d2a;
+  --st-soft: #55534d;
+  --st-halo: rgba(29, 28, 26, 0.06);
+  --st-accent: #4a6a7e;
 }
 .work:not(.is-pinned) .stage-slide[data-ground="care"] {
   --st-ground: #3a4a5c;
@@ -274,6 +285,9 @@ main { position: relative; z-index: 1; }
    says otherwise. PoleLab's home page is a wide screen, and squeezing
    it to 16:10 would crop away either its headline or its countdown. */
 .stage-slide[data-ground="pole"] { --card-ratio: 2000 / 1013; }
+/* Audact's chart is drawn at 3:1, the window a card gets under the
+   copy on a laptop */
+.stage-slide[data-ground="audact"] { --card-ratio: 2640 / 880; }
 
 .stage-frame {
   position: relative;
@@ -304,6 +318,10 @@ main { position: relative; z-index: 1; }
   width: min(40%, 480px);
   height: auto;
 }
+/* a chart is no screen either, and it is drawn on its own paper, so
+   the card takes that paper and the picture simply fills it */
+.stage-card--chart { background: #f4f3ee; }
+.stage-card--chart picture { display: contents; }
 /* hover is a hairline, as everywhere else — here drawn inside the
    card's own edge, in the ground's softer ink */
 .stage-card::after {
@@ -430,6 +448,24 @@ main { position: relative; z-index: 1; }
 /* and on a short screen it gives way to the height, not the band:
    at most 86% of what shows, at the listing's own 319:209 */
 .work.is-pinned .stage-card--record img { width: min(40%, 480px, 131cqh); }
+/* Audact's chart would lose its baseline and labels off the bottom,
+   so it fills the frame the same way and shows whole in what is left
+   above the band: as wide as the card allows, or as tall as what
+   shows (its own 3:1), whichever is less. Its margins are drawn in,
+   and the paper around it is the card's own colour. */
+.work.is-pinned .stage-card--chart {
+  inset: 0;
+  aspect-ratio: auto;
+  display: grid;
+  place-items: center;
+  border-radius: var(--card-r) var(--card-r) 0 0;
+  padding-bottom: var(--sink);
+  container-type: size;
+}
+.work.is-pinned .stage-card--chart img {
+  width: min(100%, 300cqh);
+  height: auto;
+}
 /* a card is only a link once it has landed — mid-flight it would
    take clicks meant for the one arriving. The slide's own
    pointer-events already say so; this is the card's. */
@@ -936,6 +972,9 @@ main { position: relative; z-index: 1; }
   }
   .stage-slide[data-ground="ctf"] .stage-frame { aspect-ratio: 4 / 3; }
   .stage-card--record img { width: min(84%, 420px); }
+  /* Audact's chart switches to its portrait version here (index.html),
+     and the card takes that shape whole */
+  .stage-slide[data-ground="audact"] .stage-frame { aspect-ratio: 1080 / 1350; }
   /* one column and no rules to hang on: the copy starts at the
      edge, over the picture */
   .stage-head,
