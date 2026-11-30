@@ -47,10 +47,12 @@
      and its sink is small: there is little darker left to go.
      CyberSci's is near-white, so its folds only sink, and only a
      little — just enough for its red lines to have water to run
-     through. Each ground's accent (its --st-accent) colours the sharp
+     through. Audact's paper is light too and sinks the same way
+     (its softest ink 5.21:1, its blue 3.90:1 at the deepest fold).
+     Each ground's accent (its --st-accent) colours the sharp
      lines in its folds (silk.js), and clears 3:1 on the crest the way
      the rail's tick must. */
-  const GRAIN = { pole: [0.17, 0.06], care: [0.06, 0.1], ctf: [0, 0.05] };
+  const GRAIN = { pole: [0.17, 0.06], audact: [0, 0.05], care: [0.06, 0.1], ctf: [0, 0.05] };
 
   /* Pinned, the water slides past at this fraction of the scroll,
      so the stage still feels like it is sinking while its content

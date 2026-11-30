@@ -94,6 +94,25 @@ one's mono label on the site (Agents, Incident, …) is not résumé wording.
     safety cars. Across all 22 SC and VSC periods it matched 17, one fewer than
     the box-under-SC, stay-out-under-VSC rule of thumb, so do not headline the
     22.
+- **Audact** (audio + act) — a speech-to-tool-call model, public on Hugging
+  Face at `https://huggingface.co/KishaanG/audact` (CC BY-NC 4.0, published
+  2026-11-29). Speech plus a list of up to 10 tools in, one tool call or none
+  out, with no transcript in between; built to work on tools it never saw in
+  training. 52.6M parameters: NVIDIA's FastConformer speech encoder joined by a
+  linear adapter to Cactus's Needle encoder and decoder, all fine-tuned, so
+  never "from scratch". Ships as int8 ONNX: 0.55 s per command and 380 MB on
+  one CPU thread. Its source is `~/projects/voice-tool-call` in WSL; the
+  Hugging Face model card is the authority for every number. The site may
+  quote, against NeuDecide (55.5M, same clips, same scorer):
+  - whole command right (tool and every argument): **26.4% vs 18.7%** on real
+    voices (SLURP test set), **37.0% vs 29.6%** on new tools in synthetic
+    voices;
+  - acts when no call was wanted: **41.5% vs 98.3%** on real voices (SLURP
+    test set); **0% vs 99.4%** on pure noise or silence. The noise figure is
+    from a 350-clip *validation* set, not a frozen test set.
+  - Do not claim it picks the right tool better: on SLURP it is about even
+    (59.1% vs 59.9%), and on long, chatty real speech (Full-Duplex-Bench v3)
+    NeuDecide picks it far more often (81.8% vs 43.9%).
 - **CyberSci Ottawa Regional — 1st of 13 teams.** Capture-the-flag competition.
   Team: *The Off-By-Ones*. → `https://cybersecuritychallenge.ca/en/`
 
@@ -133,6 +152,16 @@ real capture of its most important screen, taken from the running product:
   cybersci.ca has no higher-resolution copy of the Off-By-Ones listing.
 
 Nothing in them is staged or edited beyond cropping.
+
+Audact has no screen, so its card is its results chart (2026-11-29):
+
+- `audact-results.webp` (2640×880, 3:1) — Audact vs NeuDecide, the four
+  comparisons above on one 0–100 scale. Redrawn from the user's LinkedIn chart
+  for the stage's laptop window, in the same colours and type. No headline or
+  URL; the slide carries both.
+- `audact-results-portrait.webp` (1080×1350) — the user's LinkedIn chart
+  itself, shown on phones. It reads "same test sets", which is loose for the
+  noise group (a validation set).
 
 ## Constraints
 
