@@ -66,7 +66,7 @@ one's mono label on the site (Agents, Incident, …) is not résumé wording.
 - **CareRouter** — AI mental-health triage and navigation. Next.js / Gemini.
   Gemini-based severity assessment, location-matched facilities, safety-first
   crisis routing. → `https://github.com/KishaanG/CareRouter`
-- **PoleLab** (formerly the Racing Line App) — a race-strategy optimizer, live
+- **Pole Lab** (formerly the Racing Line App) — a race-strategy optimizer, live
   at `https://polelab.dev`. React / Three.js / FastAPI / CasADi-IPOPT. Solves the
   physics-optimal lap around a real or hand-drawn circuit (one solver: IPOPT
   collocation), then uses that lap to breed pit-stop plans (genetic search),
@@ -88,7 +88,7 @@ one's mono label on the site (Agents, Incident, …) is not résumé wording.
   out of the tyre-wear fit) is the track record the site may quote:
   - right number of stops on **5 of 7** dry races whose stops were made under
     green flag (of 16 dry races re-run);
-  - on the **6** of those where Pirelli made a race-eve call, PoleLab and
+  - on the **6** of those where Pirelli made a race-eve call, Pole Lab and
     Pirelli were each right on **4** — "as often as Pirelli did", never better;
   - the Now tab's mid-race call matched most of the pit lane at **5 of 5** full
     safety cars. Across all 22 SC and VSC periods it matched 17, one fewer than

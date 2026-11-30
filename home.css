@@ -273,7 +273,7 @@ main { position: relative; z-index: 1; }
 /* a card takes its screenshot's own shape: 16:10 unless the slide
    says otherwise. PoleLab's home page is a wide screen, and squeezing
    it to 16:10 would crop away either its headline or its countdown. */
-.stage-slide[data-ground="pole"] { --card-ratio: 1999 / 922; }
+.stage-slide[data-ground="pole"] { --card-ratio: 2000 / 1013; }
 
 .stage-frame {
   position: relative;
